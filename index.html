@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHMAD GROUP — Clothes, Shoes & Perfumes</title>
+<meta name="description" content="AHMAD GROUP — Clothes, shoes and perfumes.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fafafa;color:#161616}
+:root{--gold:#c79b28;--dark:#111}.top{background:#111;color:#fff;padding:10px 18px;text-align:center;font-size:13px}
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px}
+.logo{width:60px;height:60px;object-fit:contain}.brand{font-weight:900;letter-spacing:2px}.spacer{flex:1}.nav a{color:#111;text-decoration:none;font-weight:700}.cart{border:1px solid #ddd;border-radius:9px;padding:9px 12px}
+.hero{max-width:1200px;margin:auto;padding:38px 16px}.heroBox{background:#111;color:#fff;border-radius:22px;padding:42px}.hero h1{font-size:42px;margin:0 0 10px}.gold{color:#e0bd57}.btn{display:inline-block;border:0;background:var(--gold);padding:12px 18px;border-radius:9px;font-weight:800;cursor:pointer;text-decoration:none;color:#111}
+section{max-width:1200px;margin:auto;padding:20px 16px}.cats{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid #eee;border-radius:15px;overflow:hidden}.pic{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}.pad{padding:13px}.price{font-weight:900;font-size:18px}.old{text-decoration:line-through;color:#999;margin-left:6px;font-size:13px}.muted{color:#777}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}.actions .buy{background:#111;color:#fff}
+footer{margin-top:35px;background:#111;color:#fff;padding:35px 16px}.foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal.show{display:flex}.box{background:#fff;border-radius:16px;max-width:850px;width:100%;max-height:92vh;overflow:auto;padding:20px}.close{float:right;border:0;background:#eee;border-radius:7px;padding:7px}.gallery{display:grid;grid-template-columns:1fr 100px;gap:10px}.mainimg{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f5f5f5}.thumbs img{width:90px;height:90px;object-fit:cover;margin-bottom:8px;cursor:pointer;border-radius:8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:5px 0 10px}label{font-weight:700;font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:32px}.foot{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.nav a{display:none}.heroBox{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="top">🇵🇰 Pakistan-wide delivery • Rs. 250 delivery • FREE delivery on Rs. 5,000+</div>
+<header><div class="nav">
+<img class="logo" src="logo.png"><div class="brand">AHMAD GROUP</div><div class="spacer"></div>
+<a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+<button class="cart" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div></header>
+
+<div class="hero"><div class="heroBox"><h1>Style that speaks <span class="gold">for you.</span></h1><p>Clothes • Shoes • Perfumes</p><a class="btn" href="#shop">Shop Now</a></div></div>
+
+<section><h2>Categories</h2><div class="cats"><button class="chip" data-cat="All">All</button><button class="chip" data-cat="Clothes">Clothes</button><button class="chip" data-cat="Shoes">Shoes</button><button class="chip" data-cat="Perfumes">Perfumes</button></div></section>
+<section id="shop"><h2>Products</h2><div id="status" class="muted">Loading products…</div><div id="grid" class="grid"></div></section>
+
+<footer id="contact"><div class="foot"><div><h3>AHMAD GROUP</h3><p>Clothes, shoes and perfumes.</p><p>📧 ahmadgroupofficial@gmail.com<br>📱 03476660070</p></div><div><h3>Policies</h3><p>Return / Refund<br>Privacy Policy<br>Terms & Conditions</p></div><div><h3>Social</h3><p>Instagram • TikTok • Facebook</p><p><a style="color:#fff" href="https://wa.me/923476660070">WhatsApp</a></p></div></div></footer>
+
+<div id="productModal" class="modal"><div class="box"><button class="close" onclick="closeModal('productModal')">✕</button><div id="productDetail"></div></div></div>
+<div id="cartModal" class="modal"><div class="box"><button class="close" onclick="closeModal('cartModal')">✕</button><h2>Your Cart</h2><div id="cartItems"></div><div id="cartTotal"></div><button class="btn" id="checkoutBtn">Checkout</button></div></div>
+<div id="checkoutModal" class="modal"><div class="box"><button class="close" onclick="closeModal('checkoutModal')">✕</button><h2>Checkout</h2>
+<label>Name *</label><input id="cName"><label>Email</label><input id="cEmail" type="email"><label>Phone *</label><input id="cPhone"><label>City *</label><input id="cCity"><label>Complete Address *</label><textarea id="cAddress"></textarea>
+<label>Payment</label><select id="cPayment"><option>Cash on Delivery</option><option>JazzCash</option><option>Bank Transfer</option></select>
+<div id="payInfo" class="muted"></div><label>Transaction ID (JazzCash/Bank Transfer)</label><input id="cTxn">
+<div id="checkoutSummary"></div><button class="btn" id="placeOrder">Place Order</button><p id="orderMsg"></p>
+</div></div>
+
+<script>
+const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+let products=[], cart=JSON.parse(localStorage.getItem("AG_CART")||"[]"), category="All", selected=null;
+
+async function apiGet(action){if(API_URL.includes("PASTE_"))throw new Error("Backend URL not configured");const r=await fetch(API_URL+"?action="+encodeURIComponent(action));return r.json()}
+async function apiPost(data){if(API_URL.includes("PASTE_"))throw new Error("Backend URL not configured");const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(data)});return r.json()}
+
+function money(n){return "Rs. "+Number(n).toLocaleString()}
+function saveCart(){localStorage.setItem("AG_CART",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function render(){
+ const g=document.getElementById("grid"), list=products.filter(p=>category==="All"||p.category===category);
+ document.getElementById("status").textContent=list.length?"":"No products found.";
+ g.innerHTML=list.map(p=>`<article class="card"><img class="pic" src="${p.images[0]||"logo.png"}"><div class="pad"><b>${esc(p.name)}</b><p class="price">${money(p.price)} ${p.oldPrice?`<span class="old">${money(p.oldPrice)}</span>`:""}</p><span class="muted">${esc(p.category)} • Stock ${p.stock}</span><div class="actions"><button onclick="view('${p.id}')">View</button><button class="buy" onclick="add('${p.id}')">Add to Cart</button></div></div></article>`).join("")
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function view(id){selected=products.find(p=>String(p.id)===String(id));if(!selected)return;document.getElementById("productDetail").innerHTML=`<h2>${esc(selected.name)}</h2><div class="gallery"><div><img id="mainImg" class="mainimg" src="${selected.images[0]||"logo.png"}"></div><div class="thumbs">${selected.images.map(i=>`<img src="${i}" onclick="document.getElementById('mainImg').src='${i}'">`).join("")}</div></div><p>${esc(selected.description)}</p><h3>${money(selected.price)}</h3><button class="btn" onclick="add('${selected.id}');closeModal('productModal')">Add to Cart</button>`;document.getElementById("productModal").classList.add("show")}
+function add(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const x=cart.find(x=>String(x.id)===String(id));if(x)x.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});saveCart();alert("Added to cart")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function renderCart(){const el=document.getElementById("cartItems");if(!cart.length){el.innerHTML="<p>Your cart is empty.</p>";document.getElementById("checkoutBtn").style.display="none";return}document.getElementById("checkoutBtn").style.display="inline-block";let sub=0;el.innerHTML=cart.map(x=>{sub+=x.price*x.qty;return `<p><b>${esc(x.name)}</b> × ${x.qty} — ${money(x.price*x.qty)} <button onclick="removeItem('${x.id}')">Remove</button></p>`}).join("");document.getElementById("cartTotal").innerHTML=`<h3>Subtotal: ${money(sub)}</h3><p class="muted">${sub>=5000?"Free delivery":"Delivery Rs. 250"}</p>`}
+function removeItem(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart()}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("show")}
+function checkout(){if(!cart.length)return;closeModal("cartModal");updateSummary();document.getElementById("checkoutModal").classList.add("show")}
+function updateSummary(){const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),d=sub>=5000?0:250;document.getElementById("checkoutSummary").innerHTML=`<h3>Subtotal ${money(sub)} • Delivery ${money(d)} • Total ${money(sub+d)}</h3>`}
+async function place(){const name=c("cName").value.trim(),email=c("cEmail").value.trim(),phone=c("cPhone").value.trim(),city=c("cCity").value.trim(),address=c("cAddress").value.trim(),payment=c("cPayment").value,txn=c("cTxn").value.trim();if(!name||!phone||!city||!address){c("orderMsg").textContent="Please fill all required fields.";return}const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);const d=subtotal>=5000?0:250;const orderId="AG"+Date.now();c("placeOrder").disabled=true;c("orderMsg").textContent="Placing order…";try{const r=await apiPost({action:"order",orderId,name,email,phone,city,address,payment,transactionId:txn,items:cart,subtotal});if(!r.ok)throw Error(r.error);cart=[];saveCart();c("orderMsg").textContent="Order placed successfully. Order ID: "+orderId;setTimeout(()=>location.reload(),1800)}catch(e){c("orderMsg").textContent="Order failed: "+e.message;c("placeOrder").disabled=false}}
+function c(id){return document.getElementById(id)}
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});
+document.getElementById("cartBtn").onclick=openCart;document.getElementById("checkoutBtn").onclick=checkout;document.getElementById("placeOrder").onclick=place;
+document.getElementById("cPayment").onchange=async()=>{try{const r=await apiGet("settings");const s=r.settings||{};c("payInfo").innerHTML=c("cPayment").value==="JazzCash"?`JazzCash: <b>${esc(s.jazzcashNumber||"Not set")}</b><br>Title: ${esc(s.jazzcashTitle||"-")}`:c("cPayment").value==="Bank Transfer"?`Bank: <b>${esc(s.bankName||"Not set")}</b><br>Title: ${esc(s.bankTitle||"-")}<br>Account: ${esc(s.bankAccount||"-")}<br>IBAN: ${esc(s.bankIban||"-")}`:"Pay cash on delivery."}catch(e){c("payInfo").textContent="Payment details will appear after backend setup."}};
+saveCart();
+(async()=>{try{const r=await apiGet("products");products=r.products||[];render()}catch(e){c("status").innerHTML="<b>Backend not connected yet.</b> Add your Apps Script Web App URL in index.html, then products will load automatically."}})();
+</script>
+</body></html>
